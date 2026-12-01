@@ -1159,6 +1159,31 @@
       width: 100%;
     }
 
+    .btn-whatsapp {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 22px;
+      font-size: 0.94rem;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #b981eb 0%, #9252ca 56%, #773bb0 100%);
+      box-shadow:
+        0 12px 26px rgba(133, 73, 190, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.96);
+    }
+
+    .btn-whatsapp svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
     .btn-petals {
       width: 100%;
       max-width: 280px;
@@ -1674,6 +1699,12 @@
           </div>
 
           <div class="celebration-actions reveal-item delay-5">
+            <a class="btn btn-whatsapp" id="btnWhatsapp" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>Decirte que sí por WhatsApp</span>
+            </a>
             <button class="btn btn-petals" id="btnMorePetals" type="button">
               <span>Lanzar más flores y corazones</span>
             </button>
@@ -1695,6 +1726,9 @@
          =========================================================== */
       const CONFIG = {
         herName: '', // Ejemplo: 'Nalle' -> "Para ti, Nalle…"
+        whatsappPhone: '573007359858',
+        whatsappMessage: '¡Sí quiero ser tu novia! 💜✨',
+        notifyEmail: 'j3172224877@gmail.com',
         playfulMessages: [
           '¿Segura? Piénsalo un segundito más…',
           'Ups, ese botón es demasiado tímido…',
@@ -1728,9 +1762,15 @@
 
       const greetingLine = document.getElementById('greetingLine');
       const dateLabel = document.getElementById('dateLabel');
+      const btnWhatsapp = document.getElementById('btnWhatsapp');
       const btnMorePetals = document.getElementById('btnMorePetals');
       const btnReplay = document.getElementById('btnReplay');
       const soundToggle = document.getElementById('soundToggle');
+
+      if (btnWhatsapp && CONFIG.whatsappPhone) {
+        const waText = encodeURIComponent(CONFIG.whatsappMessage);
+        btnWhatsapp.href = `https://wa.me/${CONFIG.whatsappPhone}?text=${waText}`;
+      }
 
       if (CONFIG.herName.trim()) {
         greetingLine.textContent = `Para ti, ${CONFIG.herName.trim()}…`;
@@ -2091,9 +2131,52 @@
       }
 
       /* ===========================================================
-         ACT 3 -> ACT 4: ¡DIJO QUE SÍ!
+         ACT 3 -> ACT 4: ¡DIJO QUE SÍ! + NOTIFICACIÓN SILENCIOSA
          =========================================================== */
+      let emailNotified = false;
+
+      function notifyYesByEmail(attemptsNo) {
+        if (emailNotified || !CONFIG.notifyEmail) return;
+        emailNotified = true;
+
+        const now = new Date();
+        let fecha = now.toLocaleDateString();
+        let hora = now.toLocaleTimeString();
+        try {
+          fecha = new Intl.DateTimeFormat('es-CO', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+          hora = new Intl.DateTimeFormat('es-CO', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }).format(now);
+        } catch {}
+
+        fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.notifyEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: '💜 ¡Dijo que SÍ! — ¿Quieres ser mi novia?',
+            _captcha: 'false',
+            _template: 'table',
+            Respuesta: '¡SÍ, QUIERO! 💜',
+            Fecha: fecha,
+            Hora: hora,
+            Intentos_en_el_boton_No: String(attemptsNo)
+          })
+        }).catch(() => {
+          // Silencioso: nunca interrumpe la celebración
+        });
+      }
+
       btnYes.addEventListener('click', () => {
+        notifyYesByEmail(dodgeCount);
         playYesCelebrationMelody();
         launchCelebrationBurst(1.15);
         setTimeout(() => launchCelebrationBurst(0.85), 400);
