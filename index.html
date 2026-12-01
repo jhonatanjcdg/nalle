@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para ti — Algo desde el corazón</title>
+  <meta name="theme-color" content="#f5ecfd" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-pearl: #faf6fe;
+      --bg-lavender: #f1e5fb;
+      --bg-mist: #e5d0f7;
+      --lilac-soft: #dabaf4;
+      --lilac-main: #b782e6;
+      --lilac-rich: #9457c9;
+      --lilac-deep: #6f38a3;
+      --plum-ink: #341f4b;
+      --plum-soft: #63497d;
+      --plum-muted: #8a72a4;
+      --blush-lilac: #f8e2f3;
+      --gold-soft: #d7b676;
+      --card-bg: rgba(255, 253, 255, 0.88);
+      --card-border: rgba(183, 130, 230, 0.34);
+      --shadow-soft: 0 18px 48px rgba(111, 56, 163, 0.14), 0 4px 16px rgba(111, 56, 163, 0.08);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      font-family: var(--font-sans);
+      color: var(--plum-ink);
+      background-color: var(--bg-pearl);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =============================================
+       DREAMY LILAC MOBILE BACKDROP
+       ============================================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 65% at 12% 10%, rgba(218, 186, 244, 0.62) 0%, transparent 62%),
+        radial-gradient(ellipse 85% 60% at 92% 18%, rgba(246, 212, 240, 0.62) 0%, transparent 60%),
+        radial-gradient(ellipse 95% 70% at 50% 96%, rgba(202, 162, 238, 0.5) 0%, transparent 64%),
+        linear-gradient(168deg, #fcf9ff 0%, #f4eafd 48%, #ede0fb 100%);
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.48;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .aurora-1 {
+      width: 72vw;
+      height: 72vw;
+      max-width: 360px;
+      max-height: 360px;
+      top: -12%;
+      left: -18%;
+      background: radial-gradient(circle, #d6aef6 0%, rgba(214, 174, 246, 0) 70%);
+      animation: driftOne 14s ease-in-out infinite alternate;
+    }
+
+    .aurora-2 {
+      width: 68vw;
+      height: 68vw;
+      max-width: 340px;
+      max-height: 340px;
+      bottom: -14%;
+      right: -16%;
+      background: radial-gradient(circle, #c894ee 0%, rgba(200, 148, 238, 0) 70%);
+      animation: driftTwo 17s ease-in-out infinite alternate;
+    }
+
+    .aurora-3 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 260px;
+      max-height: 260px;
+      top: 42%;
+      left: 52%;
+      background: radial-gradient(circle, #f5c8e9 0%, rgba(245, 200, 233, 0) 70%);
+      animation: driftThree 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(28px, 24px) scale(1.09); }
+    }
+    @keyframes driftTwo {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-26px, -22px) scale(1.1); }
+    }
+    @keyframes driftThree {
+      from { transform: translate(0, 0) scale(0.95); }
+      to   { transform: translate(-30px, 20px) scale(1.07); }
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.26;
+      background-image: radial-gradient(rgba(130, 82, 178, 0.13) 0.75px, transparent 0.75px);
+      background-size: 22px 22px;
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       SOUND TOGGLE (SAFE-AREA AWARE)
+       ============================================= */
+    .sound-toggle {
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      right: calc(14px + var(--safe-right));
+      z-index: 50;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(183, 130, 230, 0.36);
+      background: rgba(255, 252, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--lilac-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(111, 56, 163, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-toggle:active {
+      transform: scale(0.93);
+    }
+
+    .sound-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .sound-toggle .icon-muted { display: none; }
+    .sound-toggle.muted .icon-sound { display: none; }
+    .sound-toggle.muted .icon-muted { display: block; }
+
+    /* =============================================
+       MOBILE-FIRST STAGE CONTAINER
+       ============================================= */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100svh;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(54px + var(--safe-top))
+        calc(15px + var(--safe-right))
+        calc(22px + var(--safe-bottom))
+        calc(15px + var(--safe-left));
+    }
+
+    .scene {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.hidden {
+      display: none;
+    }
+
+    .scene.fade-out {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .scene.fade-in {
+      animation: sceneReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes sceneReveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =============================================
+       HELLO KITTY KAWAII MICRO-ANIMATIONS
+       ============================================= */
+    .kitty-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: kittyBlink 5.4s ease-in-out infinite;
+    }
+
+    @keyframes kittyBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95.5%         { transform: scaleY(0.12); }
+    }
+
+    .kitty-bow-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bowWiggle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes bowWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(3.5deg); }
+    }
+
+    .kitty-float {
+      animation: kittyBob 3.6s ease-in-out infinite;
+    }
+
+    @keyframes kittyBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    .kitty-react {
+      animation: kittyHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes kittyHop {
+      0%   { transform: translateY(0) scale(1); }
+      40%  { transform: translateY(-9px) scale(1.06) rotate(-3deg); }
+      75%  { transform: translateY(1px) scale(0.98) rotate(2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    /* =============================================
+       ACT 1: SEALED LILAC ENVELOPE + PEEKING KITTY
+       ============================================= */
+    .envelope-scene {
+      text-align: center;
+      gap: 16px;
+    }
+
+    .pre-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lilac-rich);
+      font-weight: 700;
+    }
+
+    .envelope-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 7.6vw, 2.35rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--plum-ink);
+      line-height: 1.15;
+      margin-top: -6px;
+      padding: 0 6px;
+    }
+
+    .envelope-sub {
+      font-size: 0.9rem;
+      color: var(--plum-soft);
+      line-height: 1.5;
+      max-width: 295px;
+      margin-top: -4px;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(316px, 86vw);
+      margin: 44px auto 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    /* Peeking Lilac Hello Kitty sitting atop the envelope */
+    .envelope-kitty {
+      position: absolute;
+      top: -64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: auto;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(111, 56, 163, 0.14));
+      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .envelope-stage.opening {
+      animation: none;
+    }
+
+    .envelope-stage.opening .envelope-kitty {
+      transform: translateX(-50%) translateY(-22px) scale(0.92);
+      opacity: 0;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 340 / 224;
+      perspective: 1000px;
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(111, 56, 163, 0.25) 0%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .envelope-sprig {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      width: 82px;
+      height: 82px;
+      z-index: 7;
+      pointer-events: none;
+      transform: rotate(-85deg);
+      filter: drop-shadow(0 5px 10px rgba(111, 56, 163, 0.14));
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+
+    .envelope-stage.opening .envelope-sprig {
+      opacity: 0;
+      transform: rotate(-98deg) translate(-8px, 8px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fdfaff 0%, #f1e3fb 55%, #e6cef8 100%);
+      box-shadow:
+        0 18px 42px rgba(111, 56, 163, 0.18),
+        0 4px 12px rgba(111, 56, 163, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.92);
+      overflow: visible;
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 12%;
+      height: 78%;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf5fe 100%);
+      border: 1px solid rgba(215, 182, 118, 0.48);
+      box-shadow: 0 8px 22px rgba(111, 56, 163, 0.12);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px;
+      transform: translateY(0);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .peek-script {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: var(--lilac-deep);
+    }
+
+    .peek-line {
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(183, 130, 230, 0.55), transparent);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top right, #ebd6fa 49.5%, transparent 50.2%) left bottom / 50.5% 100% no-repeat,
+        linear-gradient(to top left, #e4cbf8 49.5%, transparent 50.2%) right bottom / 50.5% 100% no-repeat;
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62%;
+      background: linear-gradient(180deg, #f6ebfe 0%, #ebd6fa 100%);
+      clip-path: polygon(0 100%, 50% 8%, 100% 100%);
+    }
+
+    .envelope-trim {
+      position: absolute;
+      inset: 7px;
+      z-index: 4;
+      border-radius: 11px;
+      border: 1px solid rgba(215, 182, 118, 0.36);
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.34, 1.15, 0.64, 1), z-index 0s linear 0.2s;
+      filter: drop-shadow(0 5px 10px rgba(111, 56, 163, 0.14));
+    }
+
+    .envelope-flap-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #faf3ff 0%, #e7cef9 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #d2a4f5 0%, #a466d8 50%, #743aa7 100%);
+      box-shadow:
+        0 8px 20px rgba(111, 56, 163, 0.36),
+        inset 0 2px 5px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 7px rgba(64, 24, 102, 0.45),
+        0 0 0 3px rgba(215, 182, 118, 0.44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(247, 232, 198, 0.58);
+    }
+
+    .wax-seal svg {
+      width: 22px;
+      height: 22px;
+      fill: #fbf4ff;
+      animation: sealPulse 2.3s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.12); }
+    }
+
+    .envelope-stage.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.32);
+      opacity: 0;
+    }
+
+    .envelope-stage.opening .envelope-flap {
+      transform: rotateX(-175deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.opening .envelope-letter-peek {
+      transform: translateY(-56px);
+    }
+
+    .open-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 237, 255, 0.92));
+      border: 1px solid rgba(183, 130, 230, 0.4);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--lilac-deep);
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 8px 22px rgba(111, 56, 163, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-hint:active {
+      transform: scale(0.96);
+    }
+
+    .open-hint-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lilac-main);
+      box-shadow: 0 0 10px var(--lilac-main);
+      animation: dotGlow 1.7s ease-in-out infinite;
+    }
+
+    @keyframes dotGlow {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50%      { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* =============================================
+       MOBILE STATIONERY CARDS (ACTS 2, 3, 4)
+       ============================================= */
+    .mobile-card {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      padding: 24px 20px 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .mobile-card::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border-radius: 19px;
+      border: 1px solid rgba(215, 182, 118, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mobile-card::after {
+      content: '';
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86%;
+      height: 170px;
+      background: radial-gradient(ellipse at center, rgba(218, 186, 244, 0.38) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Corner lilac botanical SVGs */
+    .corner-florals {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.78;
+    }
+
+    .corner-top-left {
+      top: -12px;
+      left: -12px;
+      width: 102px;
+      transform-origin: top left;
+      animation: floralSwayA 7s ease-in-out infinite alternate;
+    }
+
+    .corner-bottom-right {
+      bottom: -12px;
+      right: -12px;
+      width: 102px;
+      transform-origin: center center;
+      transform: rotate(180deg);
+      animation: floralSwayB 7.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floralSwayA {
+      from { transform: rotate(-1.5deg) translate(0, 0); }
+      to   { transform: rotate(2deg) translate(2px, 2px); }
+    }
+
+    @keyframes floralSwayB {
+      from { transform: rotate(178.5deg) translate(0, 0); }
+      to   { transform: rotate(182deg) translate(2px, 2px); }
+    }
+
+    /* Step progress dots */
+    .step-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(183, 130, 230, 0.34);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .step-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, var(--lilac-main), var(--lilac-rich));
+    }
+
+    /* Kitty Header Emblem */
+    .kitty-header-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .kitty-avatar {
+      width: 96px;
+      height: auto;
+      filter: drop-shadow(0 6px 14px rgba(111, 56, 163, 0.14));
+    }
+
+    .kitty-question-avatar {
+      width: 106px;
+      height: auto;
+      filter: drop-shadow(0 8px 16px rgba(111, 56, 163, 0.16));
+      margin-bottom: 4px;
+    }
+
+    .kitty-celebration-avatar {
+      width: 132px;
+      height: auto;
+      filter: drop-shadow(0 10px 20px rgba(111, 56, 163, 0.2));
+      margin-bottom: 6px;
+    }
+
+    .crest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .crest-line {
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft));
+    }
+
+    .crest-line.right {
+      background: linear-gradient(90deg, var(--gold-soft), transparent);
+    }
+
+    .crest-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lilac-rich);
+      font-weight: 700;
+    }
+
+    .greeting-script {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 8.2vw, 2.45rem);
+      color: var(--lilac-deep);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .letter-paragraph {
+      font-size: clamp(0.9rem, 3.8vw, 0.97rem);
+      line-height: 1.62;
+      color: var(--plum-soft);
+      margin-bottom: 14px;
+    }
+
+    /* Special Highlighted Box for Her Beautiful Eyes (Act 2) */
+    .eyes-box {
+      position: relative;
+      width: 100%;
+      padding: 18px 16px 16px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, rgba(244, 232, 254, 0.92) 0%, rgba(252, 240, 252, 0.95) 100%);
+      border: 1px solid rgba(183, 130, 230, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 22px rgba(148, 87, 201, 0.09);
+      margin: 4px 0 14px;
+    }
+
+    .eyes-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #fdfaff;
+      border: 1px solid rgba(215, 182, 118, 0.5);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lilac-rich);
+      white-space: nowrap;
+    }
+
+    .eyes-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--gold-soft);
+    }
+
+    .eyes-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 4.9vw, 1.34rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.44;
+      color: var(--plum-ink);
+    }
+
+    .soft-closing {
+      font-size: clamp(0.86rem, 3.6vw, 0.92rem);
+      line-height: 1.56;
+      color: var(--plum-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Core Promise Quote Box (Act 3) */
+    .promise-box {
+      position: relative;
+      width: 100%;
+      padding: 18px 16px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(244, 231, 253, 0.9) 0%, rgba(252, 242, 252, 0.94) 100%);
+      border: 1px solid rgba(183, 130, 230, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(148, 87, 201, 0.09);
+      margin: 6px 0 14px;
+    }
+
+    .promise-heart-pin {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fdfaff;
+      border: 1px solid rgba(215, 182, 118, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--lilac-rich);
+    }
+
+    .promise-heart-pin svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .promise-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 5.2vw, 1.46rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--plum-ink);
+    }
+
+    .bridge-line {
+      font-size: clamp(0.86rem, 3.6vw, 0.93rem);
+      color: var(--plum-soft);
+      line-height: 1.48;
+      margin-bottom: 12px;
+    }
+
+    /* Delicate Floral Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 190px;
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(183, 130, 230, 0.55), transparent);
+    }
+
+    .divider-blossom {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* The Big Question */
+    .question-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 8.6vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      background: linear-gradient(120deg, #5d2b90 0%, #9858cd 48%, #c37ee2 82%, #6d36a3 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmerText {
+      from { background-position: 0% center; }
+      to   { background-position: 100% center; }
+    }
+
+    /* =============================================
+       MOBILE THUMB-FRIENDLY BUTTONS
+       ============================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.98rem;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 50px;
+    }
+
+    .btn-next {
+      width: 100%;
+      max-width: 290px;
+      padding: 14px 24px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #b880ea 0%, #9252ca 58%, #773bb0 100%);
+      box-shadow:
+        0 10px 26px rgba(133, 73, 190, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-next:active {
+      transform: scale(0.97);
+    }
+
+    .btn-next svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .actions-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 56px;
+    }
+
+    .btn-yes {
+      padding: 14px 32px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #b981eb 0%, #9252ca 56%, #773bb0 100%);
+      box-shadow:
+        0 12px 28px rgba(133, 73, 190, 0.36),
+        0 2px 8px rgba(133, 73, 190, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48);
+      transform: scale(var(--yes-scale, 1));
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease;
+      overflow: hidden;
+      z-index: 12;
+    }
+
+    .btn-yes::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 68%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: buttonSheen 4s ease-in-out infinite;
+    }
+
+    @keyframes buttonSheen {
+      0%, 62% { left: -120%; }
+      100%    { left: 165%; }
+    }
+
+    .btn-yes:active {
+      transform: scale(calc(var(--yes-scale, 1) * 0.96));
+    }
+
+    .btn-yes svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .btn-no {
+      padding: 14px 28px;
+      color: var(--plum-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(183, 130, 230, 0.44);
+      box-shadow: 0 6px 18px rgba(111, 56, 163, 0.1);
+      transition:
+        left 0.38s cubic-bezier(0.22, 1.28, 0.36, 1),
+        top 0.38s cubic-bezier(0.22, 1.28, 0.36, 1),
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.32s ease;
+    }
+
+    .btn-no.floating {
+      position: fixed;
+      z-index: 35;
+      margin: 0;
+      box-shadow: 0 12px 28px rgba(111, 56, 163, 0.2);
+      background: rgba(255, 252, 255, 0.96);
+    }
+
+    .btn-no.vanish {
+      opacity: 0;
+      transform: scale(0.35) rotate(14deg);
+      pointer-events: none;
+    }
+
+    .playful-whisper {
+      min-height: 24px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--lilac-rich);
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .playful-whisper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-micro-link {
+      margin-top: 4px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--plum-muted);
+      cursor: pointer;
+      padding: 6px 10px;
+      touch-action: manipulation;
+    }
+
+    /* Sparkle puff left behind when "No" escapes */
+    .escape-puff {
+      position: fixed;
+      pointer-events: none;
+      z-index: 34;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #c896f2 60%, transparent 100%);
+      animation: puffFade 0.62s ease-out forwards;
+    }
+
+    @keyframes puffFade {
+      0%   { opacity: 0.95; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); }
+    }
+
+    /* =============================================
+       ACT 4: CELEBRATION SCREEN
+       ============================================= */
+    .celebration-script {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 8vw, 2.35rem);
+      color: var(--lilac-rich);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .celebration-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--plum-ink);
+      margin-bottom: 12px;
+    }
+
+    .celebration-message {
+      font-size: clamp(0.9rem, 3.8vw, 0.98rem);
+      line-height: 1.65;
+      color: var(--plum-soft);
+      margin-bottom: 18px;
+    }
+
+    .keepsake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(244, 232, 253, 0.94) 0%, rgba(253, 245, 252, 0.96) 100%);
+      border: 1px solid rgba(215, 182, 118, 0.5);
+      color: var(--lilac-deep);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(111, 56, 163, 0.08);
+    }
+
+    .keepsake-pill svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--lilac-main);
+      flex-shrink: 0;
+    }
+
+    .celebration-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-petals {
+      width: 100%;
+      max-width: 280px;
+      padding: 13px 22px;
+      font-size: 0.92rem;
+      color: var(--lilac-deep);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(183, 130, 230, 0.46);
+      box-shadow: 0 8px 20px rgba(111, 56, 163, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-petals:active {
+      transform: scale(0.96);
+    }
+
+    .replay-link {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--plum-muted);
+      cursor: pointer;
+      padding: 6px 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(183, 130, 230, 0.45);
+      touch-action: manipulation;
+    }
+
+    /* Staggered item entrance */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: itemUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    .delay-5 { animation-delay: 0.48s; }
+
+    @keyframes itemUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =============================================
+       COMPACT PHONE SCREENS (iPhone SE / small Android)
+       ============================================= */
+    @media (max-height: 700px) {
+      .stage {
+        padding-top: calc(46px + var(--safe-top));
+        padding-bottom: calc(14px + var(--safe-bottom));
+      }
+
+      .envelope-stage {
+        width: min(278px, 80vw);
+        margin-top: 38px;
+        margin-bottom: 6px;
+      }
+
+      .envelope-kitty {
+        top: -56px;
+        width: 102px;
+      }
+
+      .mobile-card {
+        padding: 18px 16px 18px;
+        border-radius: 22px;
+      }
+
+      .kitty-avatar { width: 78px; }
+      .kitty-question-avatar { width: 88px; }
+      .kitty-celebration-avatar { width: 108px; }
+
+      .greeting-script { margin-bottom: 6px; }
+      .letter-paragraph { margin-bottom: 10px; line-height: 1.54; }
+      .eyes-box, .promise-box { padding: 15px 14px 13px; margin: 2px 0 11px; }
+      .soft-closing { margin-bottom: 13px; }
+      .question-title { margin-bottom: 14px; }
+      .btn { min-height: 46px; }
+      .playful-whisper { margin-top: 8px; }
+    }
+
+    @media (max-width: 360px) {
+      .mobile-card {
+        padding: 20px 15px 20px;
+      }
+      .btn-yes { padding: 13px 24px; font-size: 0.94rem; }
+      .btn-no  { padding: 13px 22px; font-size: 0.92rem; }
+      .corner-top-left, .corner-bottom-right { width: 86px; opacity: 0.68; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .envelope-stage, .wax-seal svg, .corner-florals,
+      .question-title, .btn-yes::before, .kitty-eye, .kitty-bow-anim, .kitty-float {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmospheric Lilac Background -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Lilac Petals, Sparkles & Tap Hearts -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Sound Toggle -->
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Activar o silenciar melodía suave" title="Sonido suave">
+    <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Reusable Handcrafted Botanical Lilac & Hello Kitty SVG Assets -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hkBowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e3c0fc" />
+        <stop offset="52%" stop-color="#bd84ec" />
+        <stop offset="100%" stop-color="#9656cc" />
+      </linearGradient>
+
+      <linearGradient id="hkDressGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#d4a7f7" />
+        <stop offset="100%" stop-color="#a566da" />
+      </linearGradient>
+
+      <linearGradient id="hkHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#dfbafb" />
+        <stop offset="50%" stop-color="#ac6ae0" />
+        <stop offset="100%" stop-color="#7c3fb2" />
+      </linearGradient>
+
+      <linearGradient id="hkFaceShade" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="82%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#f7effd" />
+      </linearGradient>
+
+      <!-- Single 4-petal lilac floret -->
+      <g id="lilac-floret-light">
+        <ellipse cx="0" cy="-5.2" rx="3.2" ry="4.8" fill="#ebd6fb" />
+        <ellipse cx="0" cy="5.2" rx="3.2" ry="4.8" fill="#e2c4f8" />
+        <ellipse cx="-5.2" cy="0" rx="4.8" ry="3.2" fill="#e7cdfa" />
+        <ellipse cx="5.2" cy="0" rx="4.8" ry="3.2" fill="#f3e5fd" />
+        <circle cx="0" cy="0" r="1.6" fill="#e8cf97" />
+      </g>
+      <g id="lilac-floret-mid">
+        <ellipse cx="0" cy="-5.2" rx="3.3" ry="4.9" fill="#d3a8f2" />
+        <ellipse cx="0" cy="5.2" rx="3.3" ry="4.9" fill="#c38ee9" />
+        <ellipse cx="-5.2" cy="0" rx="4.9" ry="3.3" fill="#cb98ee" />
+        <ellipse cx="5.2" cy="0" rx="4.9" ry="3.3" fill="#debcf6" />
+        <circle cx="0" cy="0" r="1.5" fill="#f5e6c4" />
+      </g>
+      <g id="lilac-floret-deep">
+        <ellipse cx="0" cy="-5" rx="3.1" ry="4.6" fill="#b47be0" />
+        <ellipse cx="0" cy="5" rx="3.1" ry="4.6" fill="#9f62cf" />
+        <ellipse cx="-5" cy="0" rx="4.6" ry="3.1" fill="#aa6ed8" />
+        <ellipse cx="5" cy="0" rx="4.6" ry="3.1" fill="#c696ea" />
+        <circle cx="0" cy="0" r="1.4" fill="#faeecd" />
+      </g>
+
+      <!-- Corner Lilac Floral Sprig -->
+      <g id="lilac-corner-sprig">
+        <path d="M8,6 C34,26 62,56 96,104" stroke="#9987ad" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.65" />
+        <path d="M22,16 C56,22 92,28 134,46" stroke="#a695ba" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.55" />
+        <path d="M18,22 C24,58 34,94 52,134" stroke="#a695ba" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.55" />
+        <path d="M44,32 C62,18 82,24 88,44 C70,52 52,48 44,32 Z" fill="#b6c0ba" opacity="0.46" />
+        <path d="M28,54 C14,72 22,94 42,98 C50,80 44,62 28,54 Z" fill="#aab6b1" opacity="0.44" />
+        <path d="M68,68 C88,62 104,76 102,94 C84,96 70,84 68,68 Z" fill="#c1b8cf" opacity="0.44" />
+        <circle cx="136" cy="48" r="2.6" fill="#d7b676" opacity="0.72" />
+        <circle cx="53" cy="136" r="2.6" fill="#d7b676" opacity="0.72" />
+        <use href="#lilac-floret-deep" transform="translate(26, 26) scale(1.18) rotate(12)" />
+        <use href="#lilac-floret-mid"  transform="translate(46, 22) scale(1.08) rotate(-18)" />
+        <use href="#lilac-floret-light" transform="translate(36, 44) scale(1.15) rotate(28)" />
+        <use href="#lilac-floret-mid"  transform="translate(64, 34) scale(1.04) rotate(8)" />
+        <use href="#lilac-floret-deep" transform="translate(56, 54) scale(1.02) rotate(-25)" />
+        <use href="#lilac-floret-light" transform="translate(82, 34) scale(0.92) rotate(18)" />
+        <use href="#lilac-floret-mid"  transform="translate(98, 42) scale(0.82) rotate(-12)" />
+        <use href="#lilac-floret-light" transform="translate(114, 44) scale(0.72) rotate(24)" />
+        <use href="#lilac-floret-mid"  transform="translate(30, 68) scale(1.0) rotate(15)" />
+        <use href="#lilac-floret-light" transform="translate(46, 78) scale(0.95) rotate(-10)" />
+        <use href="#lilac-floret-deep" transform="translate(34, 90) scale(0.86) rotate(32)" />
+        <use href="#lilac-floret-light" transform="translate(44, 108) scale(0.74) rotate(-22)" />
+        <use href="#lilac-floret-mid"  transform="translate(74, 72) scale(0.9) rotate(14)" />
+        <use href="#lilac-floret-light" transform="translate(86, 86) scale(0.78) rotate(-18)" />
+        <use href="#lilac-floret-deep" transform="translate(94, 98) scale(0.65) rotate(26)" />
+      </g>
+
+      <!-- =============================================
+           HANDCRAFTED LILAC HELLO KITTY HEAD (KAWAII)
+           ============================================= -->
+      <g id="hk-head">
+        <!-- Classic wide rounded head + ears silhouette -->
+        <path
+          d="M 42,64 C 39,46 43,31 51,29 C 59,27 68,36 74,45 C 84,43 96,43 106,45 C 112,36 121,27 129,29 C 137,31 141,46 138,64 C 146,74 147,91 138,103 C 129,115 111,121 90,121 C 69,121 51,115 42,103 C 33,91 34,74 42,64 Z"
+          fill="url(#hkFaceShade)"
+          stroke="#593675"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <!-- Soft pastel ear blush hints -->
+        <path d="M 49,49 C 48,40 50,35 53,35 C 57,35 61,40 64,46 Z" fill="#f7e4f8" opacity="0.7" />
+
+        <!-- Soft rosy-lilac cheeks -->
+        <ellipse cx="55" cy="96" rx="8" ry="4.6" fill="#f3bce3" opacity="0.58" />
+        <ellipse cx="125" cy="96" rx="8" ry="4.6" fill="#f3bce3" opacity="0.58" />
+
+        <!-- Iconic wide-set vertical oval eyes (no mouth!) -->
+        <ellipse class="kitty-eye" cx="64" cy="86.5" rx="4" ry="5.5" fill="#3e2254" style="transform-origin: 64px 86.5px;" />
+        <ellipse class="kitty-eye" cx="116" cy="86.5" rx="4" ry="5.5" fill="#3e2254" style="transform-origin: 116px 86.5px;" />
+
+        <!-- Classic golden oval nose -->
+        <ellipse cx="90" cy="94.5" rx="5.4" ry="3.8" fill="#f8d26b" stroke="#593675" stroke-width="2.2" />
+
+        <!-- Left whiskers -->
+        <path d="M 41,80 Q 29,77 17,76" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 39,90 Q 27,90 15,91" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 42,99 Q 30,103 19,107" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Right whiskers -->
+        <path d="M 139,80 Q 151,77 163,76" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 141,90 Q 153,90 165,91" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 138,99 Q 150,103 161,107" fill="none" stroke="#593675" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Signature Lilac Satin Bow over her right ear -->
+        <g transform="translate(121, 46) rotate(24)">
+          <g class="kitty-bow-anim" style="transform-origin: 0px 0px;">
+            <!-- Left loop -->
+            <path d="M -4,-3 C -12,-17 -28,-14 -27,0 C -28,14 -12,17 -4,3 Z" fill="url(#hkBowGrad)" stroke="#593675" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Right loop -->
+            <path d="M 4,-3 C 12,-17 28,-14 27,0 C 28,14 12,17 4,3 Z" fill="url(#hkBowGrad)" stroke="#593675" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Inner bow circles -->
+            <circle cx="-12.5" cy="0" r="4.3" fill="#d3a3f7" stroke="#593675" stroke-width="2" />
+            <circle cx="12.5" cy="0" r="4.3" fill="#d3a3f7" stroke="#593675" stroke-width="2" />
+            <!-- Center knot -->
+            <circle cx="0" cy="0" r="7.4" fill="#c78ef2" stroke="#593675" stroke-width="2.5" />
+            <!-- Soft sheen -->
+            <circle cx="-2" cy="-2.2" r="2" fill="rgba(255,255,255,0.55)" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Pose A: Peeking Hello Kitty with tiny paws resting on rim -->
+      <g id="hk-peeking">
+        <use href="#hk-head" />
+        <ellipse cx="59" cy="119" rx="12" ry="8" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+        <ellipse cx="121" cy="119" rx="12" ry="8" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+      </g>
+
+      <!-- Pose B: Hello Kitty holding a glowing lilac heart -->
+      <g id="hk-holding-heart">
+        <!-- Cute compact body & lilac dress -->
+        <path d="M 65,116 L 56,158 C 56,164 124,164 124,158 L 115,116 Z" fill="url(#hkDressGrad)" stroke="#593675" stroke-width="2.8" stroke-linejoin="round" />
+        <!-- White inner shirt collar -->
+        <path d="M 74,117 Q 90,128 106,117" fill="#ffffff" stroke="#593675" stroke-width="2.2" />
+        <!-- Tiny white sleeves & arms -->
+        <ellipse cx="57" cy="134" rx="11" ry="8" transform="rotate(-24 57 134)" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+        <ellipse cx="123" cy="134" rx="11" ry="8" transform="rotate(24 123 134)" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+        <!-- Cute white feet -->
+        <ellipse cx="73" cy="165" rx="12" ry="7.5" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+        <ellipse cx="107" cy="165" rx="12" ry="7.5" fill="#ffffff" stroke="#593675" stroke-width="2.6" />
+        <!-- Head on top -->
+        <use href="#hk-head" />
+        <!-- Glowing lilac heart held in front -->
+        <path d="M 90,157 C 90,157 69,144 69,132 C 69,126 74,122 79.5,122 C 83.4,122 87,124.2 90,127.6 C 93,124.2 96.6,122 100.5,122 C 106,122 111,126 111,132 C 111,144 90,157 90,157 Z" fill="url(#hkHeartGrad)" stroke="#593675" stroke-width="2.3" stroke-linejoin="round" />
+        <circle cx="79" cy="131" r="2.6" fill="rgba(255,255,255,0.55)" />
+        <!-- Paws hugging heart -->
+        <ellipse cx="71" cy="141" rx="8.5" ry="6.5" fill="#ffffff" stroke="#593675" stroke-width="2.4" />
+        <ellipse cx="109" cy="141" rx="8.5" ry="6.5" fill="#ffffff" stroke="#593675" stroke-width="2.4" />
+      </g>
+
+      <!-- Pose C: Celebration Hello Kitty surrounded by floating lilac hearts & sparkles -->
+      <g id="hk-celebrate">
+        <!-- Floating mini hearts -->
+        <path d="M 28,44 C 28,44 19,38 19,33 C 19,30 21.5,28 24,28 C 25.8,28 27.2,29 28,30.4 C 28.8,29 30.2,28 32,28 C 34.5,28 37,30 37,33 C 37,38 28,44 28,44 Z" fill="#cb95f4" opacity="0.88" />
+        <path d="M 156,36 C 156,36 148,30.5 148,26 C 148,23.5 150,21.8 152.4,21.8 C 154,21.8 155.3,22.7 156,24 C 156.7,22.7 158,21.8 159.6,21.8 C 162,21.8 164,23.5 164,26 C 164,30.5 156,36 156,36 Z" fill="#b374e6" opacity="0.85" />
+        <!-- Golden 4-point sparkles -->
+        <path d="M 18,62 L 20,56 L 22,62 L 28,64 L 22,66 L 20,72 L 18,66 L 12,64 Z" fill="#e2c27f" opacity="0.9" />
+        <path d="M 162,62 L 163.5,57.5 L 165,62 L 169.5,63.5 L 165,65 L 163.5,69.5 L 162,65 L 157.5,63.5 Z" fill="#e2c27f" opacity="0.9" />
+        <use href="#hk-holding-heart" />
+      </g>
+    </defs>
+  </svg>
+
+  <main class="stage">
+
+    <!-- =============================================
+         ACT 1: SEALED LILAC ENVELOPE + PEEKING HELLO KITTY
+         ============================================= -->
+    <section class="scene envelope-scene fade-in" id="sceneEnvelope" aria-label="Sobre cerrado">
+      <p class="pre-kicker">Para alguien muy especial</p>
+      <h1 class="envelope-heading">Tengo algo guardado en el corazón…</h1>
+      <p class="envelope-sub">Promete leerlo despacito y con esa sonrisa tuya que tanto me encanta.</p>
+
+      <div class="envelope-stage" id="envelopeTrigger" role="button" tabindex="0" aria-label="Abrir sobre con carta">
+        <!-- Lilac Hello Kitty peeking over the envelope -->
+        <svg class="envelope-kitty" viewBox="0 14 180 120" aria-hidden="true">
+          <use href="#hk-peeking" />
+        </svg>
+
+        <div class="envelope-wrapper">
+          <div class="envelope-shadow"></div>
+          <svg class="envelope-sprig" viewBox="0 0 155 155" aria-hidden="true">
+            <use href="#lilac-corner-sprig" />
+          </svg>
+          <div class="envelope">
+            <div class="envelope-letter-peek">
+              <span class="peek-script">Para ti</span>
+              <div class="peek-line" style="width: 68%;"></div>
+              <div class="peek-line" style="width: 46%;"></div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-trim"></div>
+            <div class="envelope-flap">
+              <div class="envelope-flap-inner"></div>
+            </div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="open-hint" id="openButton" type="button">
+        <span class="open-hint-dot" aria-hidden="true"></span>
+        <span>Toca el sello para abrir</span>
+      </button>
+    </section>
+
+    <!-- =============================================
+         ACT 2: PALABRAS BONITAS + SUS OJOS (PÁGINA 1)
+         ============================================= -->
+    <section class="scene hidden" id="sceneWords" aria-label="Palabras bonitas para ti">
+      <article class="mobile-card">
+        <svg class="corner-florals corner-top-left" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+        <svg class="corner-florals corner-bottom-right" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+
+        <div class="card-content">
+          <div class="step-dots reveal-item delay-1" aria-hidden="true">
+            <span class="step-dot active"></span>
+            <span class="step-dot"></span>
+          </div>
+
+          <div class="kitty-header-wrap reveal-item delay-1">
+            <svg class="kitty-avatar kitty-float" viewBox="0 14 180 120" aria-hidden="true">
+              <use href="#hk-peeking" />
+            </svg>
+          </div>
+
+          <p class="greeting-script reveal-item delay-1" id="greetingLine">Desde que llegaste a mi vida…</p>
+
+          <p class="letter-paragraph reveal-item delay-2">
+            Sin darme cuenta, te fuiste convirtiendo en mi persona favorita, en la calma que ilumina mis días y en el motivo más lindo de mis sonrisas. Me encanta tu forma de ser, tu risa y cómo haces que cualquier instante contigo se sienta mágico.
+          </p>
+
+          <div class="eyes-box reveal-item delay-3">
+            <span class="eyes-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z"/>
+              </svg>
+              <span>Algo que amo de ti</span>
+            </span>
+            <p class="eyes-text">
+              «Y cada vez que te miro, confirmo que tienes los ojos más bonitos del mundo; en ellos hay una luz tan hermosa que me enamora en silencio y me da una paz que no existe en ningún otro lugar.»
+            </p>
+          </div>
+
+          <p class="soft-closing reveal-item delay-4">
+            Contigo aprendí que lo más bonito de la vida es encontrar a esa persona con la que quieres compartirlo todo.
+          </p>
+
+          <button class="btn btn-next reveal-item delay-5" id="btnToQuestion" type="button">
+            <span>Tengo una pregunta para ti</span>
+            <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =============================================
+         ACT 3: LA PROMESA + ¿QUIERES SER MI NOVIA? (PÁGINA 2)
+         ============================================= -->
+    <section class="scene hidden" id="sceneQuestion" aria-label="La gran pregunta">
+      <article class="mobile-card">
+        <svg class="corner-florals corner-top-left" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+        <svg class="corner-florals corner-bottom-right" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+
+        <div class="card-content">
+          <div class="step-dots reveal-item delay-1" aria-hidden="true">
+            <span class="step-dot"></span>
+            <span class="step-dot active"></span>
+          </div>
+
+          <!-- Hello Kitty holding a lilac heart (reacts when "No" escapes!) -->
+          <div class="kitty-header-wrap reveal-item delay-1" id="questionKittyWrap">
+            <svg class="kitty-question-avatar kitty-float" viewBox="0 14 180 166" aria-hidden="true">
+              <use href="#hk-holding-heart" />
+            </svg>
+          </div>
+
+          <div class="crest-badge reveal-item delay-1">
+            <span class="crest-line"></span>
+            <span class="crest-label">Mi promesa para ti</span>
+            <span class="crest-line right"></span>
+          </div>
+
+          <blockquote class="promise-box reveal-item delay-2" id="promiseBox">
+            <span class="promise-heart-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
+            <p class="promise-text">
+              «Déjame entrar por completo en tu corazón; te prometo cuidarlo con ternura, hacerlo feliz y protegerlo todos los días de mi vida.»
+            </p>
+          </blockquote>
+
+          <p class="bridge-line reveal-item delay-3">
+            Porque a tu lado todo es más bonito y quiero quererte bonito cada día…
+          </p>
+
+          <div class="divider reveal-item delay-3" aria-hidden="true">
+            <span class="divider-line"></span>
+            <svg class="divider-blossom" viewBox="-12 -12 24 24">
+              <use href="#lilac-floret-mid" />
+            </svg>
+            <span class="divider-line"></span>
+          </div>
+
+          <h2 class="question-title reveal-item delay-4" id="questionTitle">¿Quieres ser mi novia?</h2>
+
+          <div class="actions-row reveal-item delay-5" id="actionsRow">
+            <button class="btn btn-yes" id="btnYes" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>Sí, quiero</span>
+            </button>
+
+            <button class="btn btn-no" id="btnNo" type="button">No</button>
+          </div>
+
+          <p class="playful-whisper" id="playfulWhisper" aria-live="polite"></p>
+          <button class="back-micro-link" id="btnBackToWords" type="button">← Leer de nuevo</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =============================================
+         ACT 4: ¡DIJO QUE SÍ! CELEBRACIÓN CON HELLO KITTY
+         ============================================= -->
+    <section class="scene hidden" id="sceneYes" aria-label="Celebración">
+      <article class="mobile-card">
+        <svg class="corner-florals corner-top-left" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+        <svg class="corner-florals corner-bottom-right" viewBox="0 0 155 155" aria-hidden="true">
+          <use href="#lilac-corner-sprig" />
+        </svg>
+
+        <div class="card-content">
+          <div class="kitty-header-wrap reveal-item delay-1">
+            <svg class="kitty-celebration-avatar kitty-float" viewBox="0 10 180 172" aria-hidden="true">
+              <use href="#hk-celebrate" />
+            </svg>
+          </div>
+
+          <p class="celebration-script reveal-item delay-2">¡Dijo que sí!</p>
+          <h2 class="celebration-title reveal-item delay-2">Me haces la persona más feliz del mundo</h2>
+
+          <p class="celebration-message reveal-item delay-3">
+            Gracias por abrirme tu corazón y darme el regalo más hermoso: caminar de tu mano. Prometo mirar esos ojos tan bonitos con el mismo amor cada día, cuidar tu sonrisa y llenar nuestra historia de momentos inolvidables.
+          </p>
+
+          <div class="keepsake-pill reveal-item delay-4" id="keepsakeDate">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span id="dateLabel">Nuestro comienzo</span>
+          </div>
+
+          <div class="celebration-actions reveal-item delay-5">
+            <button class="btn btn-petals" id="btnMorePetals" type="button">
+              <span>Lanzar más flores y corazones</span>
+            </button>
+            <button class="replay-link" id="btnReplay" type="button">Volver a leer toda la carta</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ===========================================================
+         PERSONALIZACIÓN RÁPIDA (OPCIONAL)
+         Escribe su nombre aquí si quieres que aparezca en el saludo
+         =========================================================== */
+      const CONFIG = {
+        herName: '', // Ejemplo: 'Nalle' -> "Para ti, Nalle…"
+        playfulMessages: [
+          '¿Segura? Piénsalo un segundito más…',
+          'Ups, ese botón es demasiado tímido…',
+          'Hasta Hello Kitty dice que presiones el otro',
+          'Esos ojitos tan bonitos saben que quieres decir sí',
+          '¡Casi! Pero el «No» prefiere escaparse',
+          'Prometo abrazos infinitos y mil días bonitos',
+          'El destino claramente apunta al botón lila',
+          'Mira qué bonito brilla el «Sí, quiero»…'
+        ]
+      };
+
+      // DOM References
+      const sceneEnvelope = document.getElementById('sceneEnvelope');
+      const sceneWords = document.getElementById('sceneWords');
+      const sceneQuestion = document.getElementById('sceneQuestion');
+      const sceneYes = document.getElementById('sceneYes');
+
+      const envelopeTrigger = document.getElementById('envelopeTrigger');
+      const openButton = document.getElementById('openButton');
+      const btnToQuestion = document.getElementById('btnToQuestion');
+      const btnBackToWords = document.getElementById('btnBackToWords');
+
+      const actionsRow = document.getElementById('actionsRow');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const playfulWhisper = document.getElementById('playfulWhisper');
+      const questionKittyWrap = document.getElementById('questionKittyWrap');
+      const promiseBox = document.getElementById('promiseBox');
+      const questionTitle = document.getElementById('questionTitle');
+
+      const greetingLine = document.getElementById('greetingLine');
+      const dateLabel = document.getElementById('dateLabel');
+      const btnMorePetals = document.getElementById('btnMorePetals');
+      const btnReplay = document.getElementById('btnReplay');
+      const soundToggle = document.getElementById('soundToggle');
+
+      if (CONFIG.herName.trim()) {
+        greetingLine.textContent = `Para ti, ${CONFIG.herName.trim()}…`;
+      }
+
+      // Format today's date in Spanish
+      function formatSpanishDate() {
+        const now = new Date();
+        try {
+          const formatted = new Intl.DateTimeFormat('es-ES', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+          return `Nuestro comienzo · ${formatted}`;
+        } catch {
+          return 'Nuestro comienzo · Hoy y siempre';
+        }
+      }
+      dateLabel.textContent = formatSpanishDate();
+
+      /* ===========================================================
+         SOFT MUSIC-BOX CHIMES (PURE WEB AUDIO API)
+         =========================================================== */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (isMuted) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playChimeNote(freq, delay = 0, duration = 1.35, volume = 0.065) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const overGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        overGain.gain.setValueAtTime(0.0001, now);
+        overGain.gain.exponentialRampToValueAtTime(volume * 0.18, now + 0.02);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.58);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.05);
+        overtone.stop(now + duration + 0.05);
+      }
+
+      function playOpenEnvelopeMelody() {
+        const notes = [311.13, 392.00, 466.16, 587.33, 698.46];
+        notes.forEach((n, i) => playChimeNote(n, i * 0.09, 1.45, 0.052));
+      }
+
+      function playSoftPageTurn() {
+        playChimeNote(466.16, 0, 0.8, 0.045);
+        playChimeNote(587.33, 0.08, 0.9, 0.045);
+      }
+
+      function playDodgePluck() {
+        const pitches = [523.25, 587.33, 659.25, 698.46];
+        const f = pitches[Math.floor(Math.random() * pitches.length)];
+        playChimeNote(f, 0, 0.32, 0.042);
+      }
+
+      function playYesCelebrationMelody() {
+        const notes = [392.00, 493.88, 587.33, 739.99, 783.99, 987.77, 1174.66];
+        notes.forEach((n, i) => playChimeNote(n, i * 0.08, 2.1, 0.06));
+      }
+
+      soundToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        soundToggle.classList.toggle('muted', isMuted);
+        if (!isMuted) {
+          playChimeNote(587.33, 0, 0.55, 0.045);
+        }
+      });
+
+      /* ===========================================================
+         SMOOTH MOBILE SCENE TRANSITIONS
+         =========================================================== */
+      function switchScene(fromEl, toEl, delayMs = 0) {
+        setTimeout(() => {
+          fromEl.classList.add('fade-out');
+          setTimeout(() => {
+            fromEl.classList.add('hidden');
+            fromEl.classList.remove('fade-out');
+            window.scrollTo(0, 0);
+            toEl.classList.remove('hidden');
+            toEl.classList.add('fade-in');
+          }, 420);
+        }, delayMs);
+      }
+
+      // ACT 1 -> ACT 2 (Envelope -> Palabras Bonitas)
+      let envelopeOpened = false;
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        playOpenEnvelopeMelody();
+        envelopeTrigger.classList.add('opening');
+
+        const rect = envelopeTrigger.getBoundingClientRect();
+        spawnSparklePuff(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+        switchScene(sceneEnvelope, sceneWords, 700);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      openButton.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      // ACT 2 -> ACT 3 (Palabras Bonitas -> La Promesa y Pregunta)
+      btnToQuestion.addEventListener('click', () => {
+        playSoftPageTurn();
+        switchScene(sceneWords, sceneQuestion, 0);
+      });
+
+      // Back to words from question
+      btnBackToWords.addEventListener('click', () => {
+        resetNoButtonState();
+        playSoftPageTurn();
+        switchScene(sceneQuestion, sceneWords, 0);
+      });
+
+      /* ===========================================================
+         MOBILE-NATIVE RUNAWAY "NO" BUTTON ENGINE
+         =========================================================== */
+      let dodgeCount = 0;
+      let isNoFloating = false;
+      let lastDodgeAt = 0;
+
+      function resetNoButtonState() {
+        dodgeCount = 0;
+        isNoFloating = false;
+        btnNo.classList.remove('floating', 'vanish');
+        btnNo.removeAttribute('style');
+        actionsRow.appendChild(btnNo);
+        btnYes.style.removeProperty('--yes-scale');
+        playfulWhisper.classList.remove('visible');
+        playfulWhisper.textContent = '';
+      }
+
+      function spawnSparklePuff(cx, cy, count = 8) {
+        for (let i = 0; i < count; i++) {
+          const puff = document.createElement('span');
+          puff.className = 'escape-puff';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 20 + Math.random() * 32;
+          puff.style.left = `${cx - 5}px`;
+          puff.style.top = `${cy - 5}px`;
+          puff.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          puff.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          document.body.appendChild(puff);
+          setTimeout(() => puff.remove(), 650);
+        }
+      }
+
+      function rectsOverlap(a, b, pad = 16) {
+        return !(
+          a.right + pad < b.left ||
+          a.left - pad > b.right ||
+          a.bottom + pad < b.top ||
+          a.top - pad > b.bottom
+        );
+      }
+
+      function getSafeViewport() {
+        const vv = window.visualViewport;
+        return {
+          width: vv ? vv.width : window.innerWidth,
+          height: vv ? vv.height : window.innerHeight
+        };
+      }
+
+      function findSafeMobileEscape(pointerX, pointerY, btnWidth, btnHeight) {
+        const { width: vw, height: vh } = getSafeViewport();
+        const padX = 16;
+        const topSafe = 62;    // clears top sound button & notch
+        const bottomSafe = 26; // clears home indicator
+
+        const minX = padX;
+        const maxX = Math.max(minX, vw - btnWidth - padX);
+        const minY = topSafe;
+        const maxY = Math.max(minY, vh - btnHeight - bottomSafe);
+
+        const yesRect = btnYes.getBoundingClientRect();
+        const curRect = btnNo.getBoundingClientRect();
+        const titleRect = questionTitle ? questionTitle.getBoundingClientRect() : null;
+        const promiseRect = promiseBox ? promiseBox.getBoundingClientRect() : null;
+
+        const minTapDist = vw < 430 ? 118 : 145;
+        const minHopDist = vw < 430 ? 92 : 115;
+
+        let best = null;
+        let bestScore = -Infinity;
+
+        for (let attempt = 0; attempt < 80; attempt++) {
+          const x = minX + Math.random() * (maxX - minX);
+          const y = minY + Math.random() * (maxY - minY);
+          const cand = { left: x, top: y, right: x + btnWidth, bottom: y + btnHeight };
+
+          // Strictly never overlap "Sí, quiero"
+          if (rectsOverlap(cand, yesRect, 26)) continue;
+
+          const cx = x + btnWidth / 2;
+          const cy = y + btnHeight / 2;
+          const distFromPointer = Math.hypot(cx - pointerX, cy - pointerY);
+          const distFromCurrent = Math.hypot(cx - (curRect.left + curRect.width / 2), cy - (curRect.top + curRect.height / 2));
+
+          let score = Math.min(distFromPointer, 300) + Math.min(distFromCurrent, 240) * 0.75;
+
+          if (distFromPointer >= minTapDist && distFromCurrent >= minHopDist) {
+            score += 520;
+          }
+
+          // Prefer not hiding the main headline or promise text
+          if (titleRect && rectsOverlap(cand, titleRect, 8)) score -= 220;
+          if (promiseRect && rectsOverlap(cand, promiseRect, 6)) score -= 140;
+
+          if (score > bestScore) {
+            bestScore = score;
+            best = { x, y };
+          }
+        }
+
+        if (best) return best;
+
+        // Guaranteed safe fallback away from Yes button
+        const fx = yesRect.left > vw / 2 ? minX : maxX;
+        const fy = yesRect.top > vh / 2 ? minY : maxY;
+        return { x: fx, y: fy };
+      }
+
+      function triggerKittyHop() {
+        questionKittyWrap.classList.remove('kitty-react');
+        void questionKittyWrap.offsetWidth;
+        questionKittyWrap.classList.add('kitty-react');
+      }
+
+      function dodgeNoButton(event) {
+        const now = performance.now();
+        if (now - lastDodgeAt < 110) return;
+        lastDodgeAt = now;
+
+        const rect = btnNo.getBoundingClientRect();
+        const originCx = rect.left + rect.width / 2;
+        const originCy = rect.top + rect.height / 2;
+
+        let pointerX = originCx;
+        let pointerY = originCy;
+        if (event) {
+          if (event.touches && event.touches.length > 0) {
+            pointerX = event.touches[0].clientX;
+            pointerY = event.touches[0].clientY;
+          } else if (typeof event.clientX === 'number' && event.clientX !== 0) {
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+          }
+        }
+
+        if (!isNoFloating) {
+          isNoFloating = true;
+          btnNo.style.width = `${rect.width}px`;
+          btnNo.style.left = `${rect.left}px`;
+          btnNo.style.top = `${rect.top}px`;
+          btnNo.classList.add('floating');
+          document.body.appendChild(btnNo);
+          void btnNo.offsetWidth;
+        }
+
+        const nextPos = findSafeMobileEscape(pointerX, pointerY, rect.width, rect.height);
+        const tilt = (Math.random() - 0.5) * 14;
+
+        spawnSparklePuff(originCx, originCy, 7);
+        playDodgePluck();
+        triggerKittyHop();
+
+        // Subtle tactile vibration on supported Android phones
+        if (navigator.vibrate) {
+          try { navigator.vibrate(14); } catch {}
+        }
+
+        btnNo.style.left = `${nextPos.x}px`;
+        btnNo.style.top = `${nextPos.y}px`;
+        btnNo.style.transform = `rotate(${tilt.toFixed(1)}deg)`;
+
+        const msg = CONFIG.playfulMessages[dodgeCount % CONFIG.playfulMessages.length];
+        playfulWhisper.textContent = msg;
+        playfulWhisper.classList.add('visible');
+
+        dodgeCount += 1;
+        // Gently grow "Sí, quiero" without ever overflowing narrow phone screens
+        const yesScale = Math.min(1 + dodgeCount * 0.025, 1.15);
+        btnYes.style.setProperty('--yes-scale', yesScale.toFixed(3));
+      }
+
+      // Touch-first + pointer-safe listeners
+      btnNo.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        dodgeNoButton(e);
+      }, { passive: false });
+
+      btnNo.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') {
+          dodgeNoButton(e);
+        }
+      });
+
+      btnNo.addEventListener('click', (e) => {
+        e.preventDefault();
+        dodgeNoButton(e);
+      });
+
+      // Keep floating "No" button safely inside viewport on rotation/resize
+      function clampFloatingNo() {
+        if (!isNoFloating || btnNo.classList.contains('vanish')) return;
+        const { width: vw, height: vh } = getSafeViewport();
+        const rect = btnNo.getBoundingClientRect();
+        const cx = Math.min(Math.max(16, rect.left), Math.max(16, vw - rect.width - 16));
+        const cy = Math.min(Math.max(62, rect.top), Math.max(62, vh - rect.height - 24));
+        btnNo.style.left = `${cx}px`;
+        btnNo.style.top = `${cy}px`;
+      }
+      window.addEventListener('resize', clampFloatingNo);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', clampFloatingNo);
+      }
+
+      /* ===========================================================
+         ACT 3 -> ACT 4: ¡DIJO QUE SÍ!
+         =========================================================== */
+      btnYes.addEventListener('click', () => {
+        playYesCelebrationMelody();
+        launchCelebrationBurst(1.15);
+        setTimeout(() => launchCelebrationBurst(0.85), 400);
+
+        if (navigator.vibrate) {
+          try { navigator.vibrate([25, 40, 35]); } catch {}
+        }
+
+        if (isNoFloating) {
+          btnNo.classList.add('vanish');
+          setTimeout(() => { btnNo.style.display = 'none'; }, 350);
+        }
+
+        switchScene(sceneQuestion, sceneYes, 80);
+      });
+
+      btnMorePetals.addEventListener('click', () => {
+        playOpenEnvelopeMelody();
+        launchCelebrationBurst(1.0);
+      });
+
+      btnReplay.addEventListener('click', () => {
+        resetNoButtonState();
+        playSoftPageTurn();
+        switchScene(sceneYes, sceneWords, 0);
+      });
+
+      /* ===========================================================
+         AMBIENT PETALS, CELEBRATION & TAP SPARKLES CANVAS
+         =========================================================== */
+      const ambientCanvas = document.getElementById('ambientCanvas');
+      const aCtx = ambientCanvas.getContext('2d');
+      const celebrationCanvas = document.getElementById('celebrationCanvas');
+      const cCtx = celebrationCanvas.getContext('2d');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ambientWidth = 0;
+      let ambientHeight = 0;
+      const ambientParticles = [];
+      const burstParticles = [];
+      const tapHearts = [];
+
+      const petalColors = [
+        'rgba(220, 185, 248, 0.72)',
+        'rgba(200, 150, 239, 0.65)',
+        'rgba(238, 216, 253, 0.82)',
+        'rgba(246, 212, 239, 0.72)',
+        'rgba(182, 130, 228, 0.56)'
+      ];
+
+      const celebrationPalette = [
+        '#b880ea', '#d6aef7', '#9658cc', '#f0c4e8', '#e6c888', '#cfa0f5', '#ffffff'
+      ];
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ambientWidth = window.innerWidth;
+        ambientHeight = window.innerHeight;
+
+        [ambientCanvas, celebrationCanvas].forEach((cv) => {
+          cv.width = ambientWidth * dpr;
+          cv.height = ambientHeight * dpr;
+          cv.style.width = `${ambientWidth}px`;
+          cv.style.height = `${ambientHeight}px`;
+          const ctx = cv.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
+
+      function createAmbientParticle(randomY = false) {
+        const isSparkle = Math.random() < 0.44;
+        return {
+          type: isSparkle ? 'sparkle' : 'petal',
+          x: Math.random() * ambientWidth,
+          y: randomY ? Math.random() * ambientHeight : -22 - Math.random() * 50,
+          size: isSparkle ? 1.5 + Math.random() * 2.2 : 5 + Math.random() * 5.8,
+          speedY: isSparkle ? -(0.16 + Math.random() * 0.32) : 0.3 + Math.random() * 0.52,
+          speedX: (Math.random() - 0.5) * 0.4,
+          swayAmp: 0.38 + Math.random() * 0.8,
+          swayFreq: 0.008 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          alpha: isSparkle ? 0.35 + Math.random() * 0.48 : 0.46 + Math.random() * 0.38
+        };
+      }
+
+      function drawPetalShape(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.bezierCurveTo(size * 0.9, -size * 0.65, size * 0.85, size * 0.65, 0, size);
+        ctx.bezierCurveTo(-size * 0.85, size * 0.65, -size * 0.9, -size * 0.65, 0, -size);
+        ctx.fill();
+      }
+
+      function drawHeartShape(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.56;
+        ctx.moveTo(0, s * 0.7);
+        ctx.bezierCurveTo(s * 1.4, -s * 0.4, s * 1.2, -s * 1.6, 0, -s * 0.65);
+        ctx.bezierCurveTo(-s * 1.2, -s * 1.6, -s * 1.4, -s * 0.4, 0, s * 0.7);
+        ctx.fill();
+      }
+
+      function launchCelebrationBurst(intensity = 1) {
+        const count = Math.round(68 * intensity);
+        const origins = [
+          { x: ambientWidth * 0.22, y: ambientHeight * 0.68 },
+          { x: ambientWidth * 0.5,  y: ambientHeight * 0.54 },
+          { x: ambientWidth * 0.78, y: ambientHeight * 0.68 }
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const origin = origins[i % origins.length];
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.55;
+          const speed = (4.8 + Math.random() * 7.6) * intensity;
+          const roll = Math.random();
+          const shape = roll < 0.36 ? 'petal' : (roll < 0.76 ? 'heart' : 'ribbon');
+
+          burstParticles.push({
+            shape,
+            x: origin.x + (Math.random() - 0.5) * 44,
+            y: origin.y + (Math.random() - 0.5) * 32,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.1,
+            gravity: 0.11 + Math.random() * 0.05,
+            drag: 0.984,
+            size: shape === 'heart' ? 6.5 + Math.random() * 6.5 : 5.5 + Math.random() * 6,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.14,
+            wobble: Math.random() * Math.PI * 2,
+            color: celebrationPalette[Math.floor(Math.random() * celebrationPalette.length)],
+            life: 1,
+            decay: 0.006 + Math.random() * 0.0045
+          });
+        }
+      }
+
+      // Gentle mini lilac hearts wherever she taps on screen
+      document.addEventListener('pointerdown', (e) => {
+        if (prefersReducedMotion) return;
+        if (tapHearts.length > 32) return;
+        for (let i = 0; i < 4; i++) {
+          tapHearts.push({
+            x: e.clientX + (Math.random() - 0.5) * 18,
+            y: e.clientY + (Math.random() - 0.5) * 12,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: -0.9 - Math.random() * 1.2,
+            size: 5 + Math.random() * 4.5,
+            rotation: (Math.random() - 0.5) * 0.5,
+            color: celebrationPalette[Math.floor(Math.random() * 4)],
+            life: 1
+          });
+        }
+      }, { passive: true });
+
+      let tick = 0;
+
+      function initAmbientParticles() {
+        ambientParticles.length = 0;
+        const count = prefersReducedMotion ? 10 : 28;
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push(createAmbientParticle(true));
+        }
+      }
+
+      function animate() {
+        tick += 1;
+        aCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+
+        // 1. Ambient petals & glowing fireflies
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          if (!prefersReducedMotion) {
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp * 0.45;
+            p.rotation += p.rotSpeed;
+          }
+
+          if (p.type === 'petal') {
+            if (p.y > ambientHeight + 24) {
+              Object.assign(p, createAmbientParticle(false));
+            }
+            aCtx.save();
+            aCtx.translate(p.x, p.y);
+            aCtx.rotate(p.rotation);
+            aCtx.globalAlpha = p.alpha;
+            drawPetalShape(aCtx, p.size, p.color);
+            aCtx.restore();
+          } else {
+            if (p.y < -16) {
+              p.y = ambientHeight + 16;
+              p.x = Math.random() * ambientWidth;
+            }
+            const twinkle = 0.45 + 0.55 * Math.sin(tick * 0.045 + p.phase);
+            aCtx.save();
+            aCtx.globalAlpha = p.alpha * twinkle;
+            const grad = aCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.4);
+            grad.addColorStop(0, 'rgba(255, 252, 240, 0.95)');
+            grad.addColorStop(0.5, 'rgba(218, 186, 244, 0.65)');
+            grad.addColorStop(1, 'rgba(218, 186, 244, 0)');
+            aCtx.fillStyle = grad;
+            aCtx.beginPath();
+            aCtx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
+            aCtx.fill();
+            aCtx.restore();
+          }
+        }
+
+        // 2. Tap hearts & sparkles
+        for (let i = tapHearts.length - 1; i >= 0; i--) {
+          const h = tapHearts[i];
+          h.x += h.vx;
+          h.y += h.vy;
+          h.life -= 0.024;
+          if (h.life <= 0) {
+            tapHearts.splice(i, 1);
+            continue;
+          }
+          aCtx.save();
+          aCtx.translate(h.x, h.y);
+          aCtx.rotate(h.rotation);
+          aCtx.globalAlpha = h.life * 0.8;
+          drawHeartShape(aCtx, h.size, h.color);
+          aCtx.restore();
+        }
+
+        // 3. Celebration bursts
+        if (burstParticles.length > 0) {
+          cCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const b = burstParticles[i];
+            b.vx *= b.drag;
+            b.vy = b.vy * b.drag + b.gravity;
+            b.x += b.vx + Math.sin(b.wobble) * 0.42;
+            b.y += b.vy;
+            b.wobble += 0.08;
+            b.rotation += b.rotSpeed;
+            b.life -= b.decay;
+
+            if (b.life <= 0 || b.y > ambientHeight + 36) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+
+            cCtx.save();
+            cCtx.translate(b.x, b.y);
+            cCtx.rotate(b.rotation);
+            cCtx.globalAlpha = Math.min(1, b.life * 1.4);
+
+            if (b.shape === 'petal') {
+              drawPetalShape(cCtx, b.size, b.color);
+            } else if (b.shape === 'heart') {
+              drawHeartShape(cCtx, b.size, b.color);
+            } else {
+              cCtx.fillStyle = b.color;
+              cCtx.fillRect(-b.size * 0.6, -b.size * 0.25, b.size * 1.2, b.size * 0.5);
+            }
+            cCtx.restore();
+          }
+        } else {
+          cCtx.clearRect(0, 0, ambientWidth, ambientHeight);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeCanvases();
+      initAmbientParticles();
+      window.addEventListener('resize', resizeCanvases);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
